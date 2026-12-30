@@ -115,12 +115,23 @@ inference is typically many times faster than real time on Apple Silicon.
 
 ## Benchmarks
 
-A small synthetic benchmark (Apple M4, 4 threads, default `beam=4`) and
-language-identification sweep are in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md):
-30 s of Russian audio transcribes in ~0.32–0.41 s (75–96× realtime) with
-~180–240 MiB peak RSS, 16/16 longer TTS sentences detected correctly, and
-27/33 short synthetic phrases matched at base-language level (24/33 exact).
-See the document for tables, upstream reference speeds, and caveats.
+[`benchmark.md`](benchmark.md) is a generated benchmark report (Markdown),
+with raw per-run data in [`benchmarks/latest.json`](benchmarks/latest.json) and
+a reproducible harness in [`scripts/benchmark.mjs`](scripts/benchmark.mjs)
+(`npm run benchmark` on macOS with `say`, `ffmpeg`, the built binary, and
+models). It measures:
+
+- inference speed, load/decode split, realtime factor, CPU time, and peak RSS
+  for 5 s / 30 s WAV and 5 s WebM, across thread and beam settings, plus
+  upstream TinyASR reference speeds from its repository;
+- spoken language identification accuracy on synthetic macOS `say` clips:
+  17 longer sentences and 33 short voice-example prompts, with exact/base
+  accuracy, confusions, confidence, and latency.
+
+Latest Apple M4 run: 30 s Russian audio in ~0.33 s fixed-language / ~0.43 s
+with auto language (94× / 71× realtime), ~180–240 MiB peak RSS; 17/17 longer
+sentences identified exactly, 24/33 short prompts exact (26/33 base). See
+[`benchmark.md`](benchmark.md) for method, tables, and limitations.
 
 ## Licensing
 

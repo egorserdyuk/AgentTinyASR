@@ -33,6 +33,7 @@
     "build": "bb plugin build",
     "typecheck": "tsc -p tsconfig.json",
     "setup": "bash scripts/setup.sh",
+    "benchmark": "node scripts/benchmark.mjs",
     "fetch-models": "node scripts/fetch-models.mjs",
     "build-native": "cargo build --release --manifest-path native/Cargo.toml",
     "test": "cargo test --manifest-path native/Cargo.toml && tsc -p tsconfig.json"
