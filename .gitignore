@@ -1,0 +1,7 @@
+dist/
+node_modules/
+native/target/
+.models/
+*.part
+*.part.gz
+.DS_Store

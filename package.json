@@ -1,0 +1,53 @@
+{
+  "name": "bb-plugin-tinyasr",
+  "version": "0.1.0",
+  "description": "Local speech-to-text for bb with TinyASR: Rust inference on your BB machine, composer microphone, all 38 language packs.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "keywords": [
+    "bb-plugin",
+    "tinyasr",
+    "speech-to-text",
+    "asr",
+    "voice-input",
+    "rust",
+    "offline"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.343"
+  },
+  "bb": {
+    "name": "TinyASR",
+    "description": "Local speech-to-text in bb's composer: TinyASR in Rust on your machine, all 38 language packs, no cloud.",
+    "branding": {
+      "icon": "Mic"
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx"
+  },
+  "bbMarketplace": {
+    "category": "productivity"
+  },
+  "scripts": {
+    "build": "bb plugin build",
+    "typecheck": "tsc -p tsconfig.json",
+    "setup": "bash scripts/setup.sh",
+    "fetch-models": "node scripts/fetch-models.mjs",
+    "build-native": "cargo build --release --manifest-path native/Cargo.toml",
+    "test": "cargo test --manifest-path native/Cargo.toml && tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.343",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "better-sqlite3": "^13.0.3",
+    "hono": "^4.11.9",
+    "typescript": "^5.7.0"
+  }
+}
