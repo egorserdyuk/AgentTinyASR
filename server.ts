@@ -559,7 +559,7 @@ export default async function plugin(bb: BbPluginApi) {
       name: "tinyasr",
       summary: "Local TinyASR speech recognition (models, languages, transcription)",
       description:
-        "Runs TinyASR in Rust on the machine where bb is installed. Voice input in the composer uses the registered `tinyasr` AI service once selected with `bb settings ai-services set voice tinyasr --plugin tinyasr`.",
+        `Runs TinyASR in Rust on the machine where bb is installed. Voice input in the composer uses the registered \`tinyasr\` AI service once selected with \`bb settings ai-services set voice tinyasr --plugin ${bb.pluginId}\`.`,
       commands: {
         status: cliCommand({
           summary: "Show TinyASR readiness, models, and settings",
@@ -685,7 +685,7 @@ export default async function plugin(bb: BbPluginApi) {
             }
             return {
               exitCode: 0,
-              stdout: `TinyASR setup complete: ${summary.packs} language packs ready. Select the voice service with \`bb settings ai-services set voice tinyasr --plugin tinyasr\`.`,
+              stdout: `TinyASR setup complete: ${summary.packs} language packs ready. Select the voice service with \`bb settings ai-services set voice tinyasr --plugin ${bb.pluginId}\`.`,
             };
           },
         }),

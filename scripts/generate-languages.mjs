@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const modelsDir = resolve(
-  process.argv[2] ?? process.env.BB_TINYASR_MODELS_DIR ?? join(process.env.HOME ?? "", ".bb/plugins/tinyasr/files/models"),
+  process.argv[2] ?? process.env.BB_TINYASR_MODELS_DIR ?? join(process.env.HOME ?? "", ".bb/plugins/tinyasr-local/files/models"),
 );
 const binary = join(root, "native/target/release/tinyasr-native");
 const raw = execFileSync(binary, ["languages", "--models-dir", modelsDir, "--json"], {

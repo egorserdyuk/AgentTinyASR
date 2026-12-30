@@ -37,7 +37,7 @@ const NATIVE_BIN = resolve(
   process.env.BB_TINYASR_NATIVE ?? join(ROOT, "native", "target", "release", `tinyasr-native${process.platform === "win32" ? ".exe" : ""}`),
 );
 const MODELS_DIR = resolve(
-  process.env.BB_TINYASR_MODELS_DIR ?? join(homedir(), ".bb", "plugins", "tinyasr", "files", "models"),
+  process.env.BB_TINYASR_MODELS_DIR ?? join(homedir(), ".bb", "plugins", "tinyasr-local", "files", "models"),
 );
 
 function fail(message) {
@@ -646,7 +646,7 @@ md += "npm run setup              # cargo build --release + download all models\
 md += "npm run benchmark          # writes benchmark.md and benchmarks/latest.json\n";
 md += "# optional: node scripts/benchmark.mjs --trials 3\n";
 md += "```\n\n";
-md += "Requirements: macOS with `say` voices for the tested locales, `ffmpeg` on `PATH`, a built `native/target/release/tinyasr-native`, and models in `~/.bb/plugins/tinyasr/files/models` (override with `BB_TINYASR_NATIVE` / `BB_TINYASR_MODELS_DIR`). Missing voices are skipped and listed in the report and raw JSON.\n";
+md += "Requirements: macOS with `say` voices for the tested locales, `ffmpeg` on `PATH`, a built `native/target/release/tinyasr-native`, and models in `~/.bb/plugins/tinyasr-local/files/models` (override with `BB_TINYASR_NATIVE` / `BB_TINYASR_MODELS_DIR`). Missing voices are skipped and listed in the report and raw JSON.\n";
 
 writeFileSync(join(ROOT, "benchmark.md"), md);
 console.log(`\nWrote ${displayPath(join(ROOT, "benchmark.md"))} and benchmarks/latest.json`);

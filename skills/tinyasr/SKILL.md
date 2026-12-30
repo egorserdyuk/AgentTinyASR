@@ -27,13 +27,13 @@ missing files, no speech, or a language the installed models lack.
 
 1. Ensure TinyASR is ready (`bb tinyasr status`).
 2. Select it for voice input:
-   `bb settings ai-services set voice tinyasr --plugin tinyasr`.
+   `bb settings ai-services set voice tinyasr --plugin tinyasr-local`.
 3. The composer microphone now records and transcribes locally. The TinyASR
    sidebar page has the same switch plus model download progress.
 
 The default language setting is `auto` (tinylid language identification). Set
-a specific code with `bb plugin config tinyasr set language ru` (or in
-Settings → Installed plugins → TinyASR) to skip detection or force a script
+a specific code with `bb plugin config tinyasr-local set language ru` (or in
+Settings → Installed plugins → TinyASR Local) to skip detection or force a script
 variant such as `uz-Cyrl`. Other settings: `threads` (1–32, default 4) and
 `beam` (1–8, default 4; 1 is fastest).
 
@@ -50,4 +50,4 @@ variant such as `uz-Cyrl`. Other settings: `threads` (1–32, default 4) and
 - Recording size is capped at 30 MB; a single utterance gets the 70-second
   server timeout BB applies to voice services.
 - Use `status` before claiming voice input works after an update; `bb plugin
-  logs tinyasr` shows load/runtime errors.
+  logs tinyasr-local` shows load/runtime errors.

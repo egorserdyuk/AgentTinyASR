@@ -5,7 +5,7 @@ Raw per-run data: [`benchmarks/latest.json`](benchmarks/latest.json).
 
 ## Summary
 
-- **Speed:** 30 s of Russian speech transcribes in **429 ms** with automatic language detection (**71.0×** realtime) and **328 ms** with a fixed language (**92.9×** realtime; 4 threads, beam 4).
+- **Speed:** 30 s of Russian speech transcribes in **434 ms** with automatic language detection (**70.2×** realtime) and **331 ms** with a fixed language (**92.1×** realtime; 4 threads, beam 4).
 - **Memory:** peak RSS is **91 MiB** on a 5 s clip and **242 MiB** on a 30 s clip with auto detection (179 MiB with a fixed language). No model stays in RAM while idle.
 - **Language ID, longer sentences:** **17/17 (100.0%)** exact matches.
 - **Language ID, short template prompts:** **24/33 (72.7%)** exact, **26/33 (78.8%)** at base-language level.
@@ -21,8 +21,8 @@ Numbers are medians from clean, synthetic TTS clips on one machine; see [Limitat
 | OS | macOS 27.3.1 (26C91) · Darwin 27.3.0 arm64 |
 | Plugin build | native release (`opt-level=3`, thin LTO) · TinyASR API v10 · bridge 0.1.0 |
 | TinyASR source | vendored upstream commit `c2e03f26442ab2e4b9e14c3919a85eede2f86d84` |
-| Model collection | `0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239` · ~/.bb/plugins/tinyasr/files/models |
-| Plugin commit | `148db49` · Node v24.21.0 |
+| Model collection | `0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239` · ~/.bb/plugins/tinyasr-local/files/models |
+| Plugin commit | `9b6a39d` · Node v24.21.0 |
 | Settings in speed tests | 4 threads · beam 4 · language auto unless stated |
 
 ## Method
@@ -40,20 +40,20 @@ Median over runs; range in parentheses is min–max.
 
 | Case | Audio | Total ms | Load ms | Decode ms | RTF | CPU user+sys ms | Peak RSS MiB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 5 s WAV · auto language · 4 threads · beam 4 | 5.07 s | 151 (150–153) | 72 | 56 | 33.5× (33.2–33.8×) | 310 (300–310) | 91 (max 91) |
-| 5 s WAV · forced ru · 4 threads · beam 4 | 5.07 s | 130 (128–130) | 73 | 55 | 39.2× (39.0–39.5×) | 260 | 89 (max 90) |
-| 5 s WebM/Opus · auto language · 4 threads · beam 4 | 5.07 s | 177 (177–189) | 73 | 54 | 28.6× (26.9–28.7×) | 340 (340–370) | 91 (max 92) |
-| 30 s WAV · auto language · 4 threads · beam 4 | 30.45 s | 429 (424–433) | 73 | 249 | 71.0× (70.3–71.8×) | 1210 (1210–1230) | 242 (max 244) |
-| 30 s WAV · forced ru · 4 threads · beam 4 | 30.45 s | 328 (325–334) | 73 | 251 | 92.9× (91.2–93.8×) | 960 (950–990) | 179 (max 185) |
-| 30 s WAV · forced ru · 1 thread · beam 4 | 30.45 s | 622 (620–622) | 73 | 546 | 48.9× (48.9–49.1×) | 610 | 146 (max 147) |
-| 30 s WAV · forced ru · 4 threads · beam 1 | 30.45 s | 216 (216–223) | 73 | 140 | 140.9× (136.4–141.2×) | 540 (530–560) | 177 (max 179) |
+| 5 s WAV · auto language · 4 threads · beam 4 | 5.07 s | 150 (150–156) | 72 | 55 | 33.7× (32.6–33.8×) | 300 (300–330) | 91 (max 91) |
+| 5 s WAV · forced ru · 4 threads · beam 4 | 5.07 s | 129 (128–134) | 73 | 56 | 39.2× (37.8–39.5×) | 260 (260–290) | 90 (max 90) |
+| 5 s WebM/Opus · auto language · 4 threads · beam 4 | 5.07 s | 175 (175–198) | 72 | 54 | 28.9× (25.6–29.0×) | 340 (340–370) | 91 (max 93) |
+| 30 s WAV · auto language · 4 threads · beam 4 | 30.45 s | 434 (426–441) | 73 | 256 | 70.2× (69.0–71.4×) | 1240 (1220–1260) | 242 (max 242) |
+| 30 s WAV · forced ru · 4 threads · beam 4 | 30.45 s | 331 (326–335) | 73 | 254 | 92.1× (91.0–93.4×) | 970 (950–1000) | 179 (max 183) |
+| 30 s WAV · forced ru · 1 thread · beam 4 | 30.45 s | 618 (615–622) | 73 | 541 | 49.3× (49.0–49.5×) | 600 (600–610) | 146 (max 147) |
+| 30 s WAV · forced ru · 4 threads · beam 1 | 30.45 s | 217 (216–219) | 74 | 140 | 140.4× (139.0–140.7×) | 540 (540–550) | 175 (max 176) |
 
 **Observations**
 
-- 30 s clip, 4 threads vs 1 thread (fixed `ru`, beam 4): 328 ms vs 622 ms — **1.90×** faster on 4 threads at ~2.9× CPU time / wall time.
-- Greedy beam (beam 1 vs beam 4, 30 s, 4 threads): 216 ms vs 328 ms — **1.52×** faster end-to-end.
-- Auto language detection adds ~101 ms on 30 s (429 vs 328 ms) and ~64 MiB peak RSS (242 vs 179 MiB). On 5 s the total cost is 151 ms vs 130 ms forced.
-- WebM/Opus 5 s (177 ms) costs ~26 ms more than WAV (151 ms) because of ffmpeg decoding; 5 s clips are dominated by process start + model load (~72 ms).
+- 30 s clip, 4 threads vs 1 thread (fixed `ru`, beam 4): 331 ms vs 618 ms — **1.87×** faster on 4 threads at ~2.9× CPU time / wall time.
+- Greedy beam (beam 1 vs beam 4, 30 s, 4 threads): 217 ms vs 331 ms — **1.52×** faster end-to-end.
+- Auto language detection adds ~103 ms on 30 s (434 vs 331 ms) and ~63 MiB peak RSS (242 vs 179 MiB). On 5 s the total cost is 150 ms vs 129 ms forced.
+- WebM/Opus 5 s (175 ms) costs ~25 ms more than WAV (150 ms) because of ffmpeg decoding; 5 s clips are dominated by process start + model load (~72 ms).
 - Peak RSS includes model weights + decoder scratch buffers + buffered audio; it scales with clip length, not with the 1.46 GiB size of the whole model collection.
 
 ### Upstream reference speeds
@@ -78,27 +78,27 @@ TinyASR's `tinylid` identifies one language before loading a language pack. It h
 - Tested: **17 languages**
 - Exact code match: **17/17 (100.0%)** · base-language match: **17/17 (100.0%)**
 - tinylid probability (median, min–max): **0.957**, 0.505–0.999
-- Engine total per clip (median, min–max): **180 ms** (130–279 ms) for ~5.4 s audio (median)
+- Engine total per clip (median, min–max): **160 ms** (131–235 ms) for ~5.4 s audio (median)
 
 | Language | Voice | Detected | Probability | Audio | Total | Match |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| en | Samantha | en | 0.505 | 5.9 s | 151 ms | exact |
+| en | Samantha | en | 0.505 | 5.9 s | 150 ms | exact |
 | ru | Milena | ru | 0.859 | 5.1 s | 153 ms | exact |
 | uk | Lesya | uk | 0.962 | 5.7 s | 160 ms | exact |
-| de | Anna | de | 0.947 | 5.1 s | 228 ms | exact |
-| fr | Jacques | fr | 0.957 | 4.6 s | 155 ms | exact |
-| es | Mónica | es | 0.920 | 3.7 s | 130 ms | exact |
-| it | Alice | it | 0.982 | 4.3 s | 137 ms | exact |
-| pt | Luciana | pt | 0.975 | 5.2 s | 151 ms | exact |
-| pl | Zosia | pl | 0.992 | 5.5 s | 246 ms | exact |
-| tr | Yelda | tr | 0.999 | 5.4 s | 172 ms | exact |
-| nl | Xander | nl | 0.953 | 3.6 s | 218 ms | exact |
-| ja | Kyoko | ja | 0.955 | 7.4 s | 279 ms | exact |
-| zh-Hans | Meijia | zh-Hans | 0.965 | 5.7 s | 180 ms | exact |
-| ko | Yuna | ko | 0.969 | 6.0 s | 239 ms | exact |
-| ar | Majed | ar | 0.926 | 7.3 s | 236 ms | exact |
-| he | Carmit | he | 0.824 | 4.9 s | 220 ms | exact |
-| hi | Lekha | hi | 0.995 | 5.4 s | 205 ms | exact |
+| de | Anna | de | 0.947 | 5.1 s | 149 ms | exact |
+| fr | Jacques | fr | 0.957 | 4.6 s | 144 ms | exact |
+| es | Mónica | es | 0.920 | 3.7 s | 131 ms | exact |
+| it | Alice | it | 0.982 | 4.3 s | 139 ms | exact |
+| pt | Luciana | pt | 0.975 | 5.2 s | 153 ms | exact |
+| pl | Zosia | pl | 0.992 | 5.5 s | 161 ms | exact |
+| tr | Yelda | tr | 0.999 | 5.4 s | 152 ms | exact |
+| nl | Xander | nl | 0.953 | 3.6 s | 168 ms | exact |
+| ja | Kyoko | ja | 0.955 | 7.4 s | 235 ms | exact |
+| zh-Hans | Meijia | zh-Hans | 0.965 | 5.7 s | 183 ms | exact |
+| ko | Yuna | ko | 0.969 | 6.0 s | 196 ms | exact |
+| ar | Majed | ar | 0.926 | 7.3 s | 197 ms | exact |
+| he | Carmit | he | 0.824 | 4.9 s | 177 ms | exact |
+| hi | Lekha | hi | 0.995 | 5.4 s | 161 ms | exact |
 
 ### Short voice-example prompts
 
@@ -107,47 +107,47 @@ Each voice's built-in "My name is …" example repeated twice (3–7 s), one run
 - Tested: **33 languages**
 - Exact code match: **24/33 (72.7%)** · base-language match: **26/33 (78.8%)**
 - tinylid probability (median, min–max): **0.749**, 0.081–0.975
-- Engine total per clip (median, min–max): **195 ms** (141–284 ms)
+- Engine total per clip (median, min–max): **195 ms** (134–267 ms)
 
 Confusions (base-language mismatches): `da` → `tk`, `en` → `my`, `hr` → `sr`, `it` → `bg`, `ms` → `id`, `nl` → `no-Bokmål`, `ru` → `be`.
 
 | Locale | Voice | Expected | Detected | Probability | Audio | Total | Match |
 | --- | --- | --- | --- | ---: | ---: | ---: | --- |
-| ar_001 | Majed | ar | ar | 0.939 | 4.6 s | 197 ms | exact |
-| cs_CZ | Zuzana | cs | cs | 0.430 | 3.9 s | 183 ms | exact |
-| da_DK | Sara | da | tk | 0.839 | 3.3 s | 195 ms | miss |
-| de_DE | Anna | de | de | 0.166 | 3.5 s | 201 ms | exact |
-| el_GR | Melina | el | el | 0.761 | 5.0 s | 221 ms | exact |
-| en_US | Samantha | en | my | 0.458 | 4.3 s | 206 ms | miss |
-| es_ES | Mónica | es | es | 0.229 | 3.2 s | 173 ms | exact |
-| fi_FI | Satu | fi | fi | 0.230 | 3.1 s | 170 ms | exact |
-| fr_FR | Jacques | fr | fr | 0.882 | 4.2 s | 141 ms | exact |
-| he_IL | Carmit | he | he | 0.843 | 3.2 s | 195 ms | exact |
-| hi_IN | Lekha | hi | hi | 0.824 | 4.4 s | 191 ms | exact |
-| hr_HR | Lana | hr | sr | 0.466 | 3.5 s | 203 ms | miss |
-| hu_HU | Tünde | hu | hu | 0.912 | 4.2 s | 166 ms | exact |
-| id_ID | Damayanti | id | id | 0.673 | 5.0 s | 194 ms | exact |
+| ar_001 | Majed | ar | ar | 0.939 | 4.6 s | 209 ms | exact |
+| cs_CZ | Zuzana | cs | cs | 0.430 | 3.9 s | 195 ms | exact |
+| da_DK | Sara | da | tk | 0.839 | 3.3 s | 200 ms | miss |
+| de_DE | Anna | de | de | 0.166 | 3.5 s | 186 ms | exact |
+| el_GR | Melina | el | el | 0.761 | 5.0 s | 228 ms | exact |
+| en_US | Samantha | en | my | 0.458 | 4.3 s | 218 ms | miss |
+| es_ES | Mónica | es | es | 0.229 | 3.2 s | 176 ms | exact |
+| fi_FI | Satu | fi | fi | 0.230 | 3.1 s | 182 ms | exact |
+| fr_FR | Jacques | fr | fr | 0.882 | 4.2 s | 140 ms | exact |
+| he_IL | Carmit | he | he | 0.843 | 3.2 s | 201 ms | exact |
+| hi_IN | Lekha | hi | hi | 0.824 | 4.4 s | 201 ms | exact |
+| hr_HR | Lana | hr | sr | 0.466 | 3.5 s | 208 ms | miss |
+| hu_HU | Tünde | hu | hu | 0.912 | 4.2 s | 134 ms | exact |
+| id_ID | Damayanti | id | id | 0.673 | 5.0 s | 197 ms | exact |
 | it_IT | Alice | it | bg | 0.336 | 3.4 s | 153 ms | miss |
-| ja_JP | Kyoko | ja | ja | 0.941 | 7.1 s | 276 ms | exact |
-| ko_KR | Yuna | ko | ko | 0.954 | 5.3 s | 284 ms | exact |
-| ms_MY | Amira | ms | id | 0.081 | 4.5 s | 142 ms | miss |
-| nb_NO | Nora | no | no-Bokmål | 0.705 | 3.7 s | 214 ms | base |
+| ja_JP | Kyoko | ja | ja | 0.941 | 7.1 s | 267 ms | exact |
+| ko_KR | Yuna | ko | ko | 0.954 | 5.3 s | 236 ms | exact |
+| ms_MY | Amira | ms | id | 0.081 | 4.5 s | 141 ms | miss |
+| nb_NO | Nora | no | no-Bokmål | 0.705 | 3.7 s | 218 ms | base |
 | nl_NL | Xander | nl | no-Bokmål | 0.225 | 3.5 s | 141 ms | miss |
-| pl_PL | Zosia | pl | pl | 0.749 | 4.4 s | 203 ms | exact |
-| pt_BR | Luciana | pt | pt | 0.789 | 4.2 s | 162 ms | exact |
-| ro_RO | Ioana | ro | ro | 0.632 | 4.7 s | 186 ms | exact |
-| ru_RU | Milena | ru | be | 0.687 | 4.9 s | 219 ms | miss |
-| sk_SK | Laura | sk | sk | 0.638 | 4.2 s | 150 ms | exact |
-| sl_SI | Tina | sl | sl | 0.505 | 3.5 s | 157 ms | exact |
-| sv_SE | Alva | sv | sv | 0.971 | 4.2 s | 179 ms | exact |
-| th_TH | Kanya | th | th | 0.791 | 5.3 s | 224 ms | exact |
-| tr_TR | Yelda | tr | tr | 0.855 | 4.5 s | 199 ms | exact |
-| uk_UA | Lesya | uk | uk | 0.973 | 4.2 s | 196 ms | exact |
-| vi_VN | Linh | vi | vi | 0.345 | 4.8 s | 219 ms | exact |
-| zh_HK | Sinji | yue | yue | 0.938 | 5.7 s | 247 ms | exact |
-| zh_TW | Meijia | zh | zh-Hans | 0.975 | 4.8 s | 213 ms | base |
+| pl_PL | Zosia | pl | pl | 0.749 | 4.4 s | 146 ms | exact |
+| pt_BR | Luciana | pt | pt | 0.789 | 4.2 s | 142 ms | exact |
+| ro_RO | Ioana | ro | ro | 0.632 | 4.7 s | 193 ms | exact |
+| ru_RU | Milena | ru | be | 0.687 | 4.9 s | 231 ms | miss |
+| sk_SK | Laura | sk | sk | 0.638 | 4.2 s | 148 ms | exact |
+| sl_SI | Tina | sl | sl | 0.505 | 3.5 s | 153 ms | exact |
+| sv_SE | Alva | sv | sv | 0.971 | 4.2 s | 175 ms | exact |
+| th_TH | Kanya | th | th | 0.791 | 5.3 s | 229 ms | exact |
+| tr_TR | Yelda | tr | tr | 0.855 | 4.5 s | 193 ms | exact |
+| uk_UA | Lesya | uk | uk | 0.973 | 4.2 s | 146 ms | exact |
+| vi_VN | Linh | vi | vi | 0.345 | 4.8 s | 225 ms | exact |
+| zh_HK | Sinji | yue | yue | 0.938 | 5.7 s | 256 ms | exact |
+| zh_TW | Meijia | zh | zh-Hans | 0.975 | 4.8 s | 219 ms | base |
 
-**Interpretation:** on complete sentences every tested language was identified correctly, with probability ≥ 0.51 and total latency 130–279 ms. Short template phrases are much less reliable: close languages and short clips confuse tinylid (observed: Danish→Turkmen, English→Burmese, Croatian→Serbian, Italian→Bulgarian, Malay→Indonesian, Dutch→Norwegian, Russian→Belarusian). Script variants such as `zh-Hans`/`zh-Hant` share audio and tinylid returns the first configured variant. Fix the `language` setting if automatic detection picks a close language.
+**Interpretation:** on complete sentences every tested language was identified correctly, with probability ≥ 0.51 and total latency 131–235 ms. Short template phrases are much less reliable: close languages and short clips confuse tinylid (observed: Danish→Turkmen, English→Burmese, Croatian→Serbian, Italian→Bulgarian, Malay→Indonesian, Dutch→Norwegian, Russian→Belarusian). Script variants such as `zh-Hans`/`zh-Hant` share audio and tinylid returns the first configured variant. Fix the `language` setting if automatic detection picks a close language.
 
 ## 3. Limitations
 
@@ -168,4 +168,4 @@ npm run benchmark          # writes benchmark.md and benchmarks/latest.json
 # optional: node scripts/benchmark.mjs --trials 3
 ```
 
-Requirements: macOS with `say` voices for the tested locales, `ffmpeg` on `PATH`, a built `native/target/release/tinyasr-native`, and models in `~/.bb/plugins/tinyasr/files/models` (override with `BB_TINYASR_NATIVE` / `BB_TINYASR_MODELS_DIR`). Missing voices are skipped and listed in the report and raw JSON.
+Requirements: macOS with `say` voices for the tested locales, `ffmpeg` on `PATH`, a built `native/target/release/tinyasr-native`, and models in `~/.bb/plugins/tinyasr-local/files/models` (override with `BB_TINYASR_NATIVE` / `BB_TINYASR_MODELS_DIR`). Missing voices are skipped and listed in the report and raw JSON.

@@ -22,6 +22,13 @@ type LanguagesResult = {
 
 type AiServices = Awaited<ReturnType<ReturnType<typeof useSdk>["system"]["aiServices"]>>;
 
+function shortPath(path: string): string {
+  return path
+    .replace(/^\/Users\/[^/]+\//, "~/")
+    .replace(/^\/home\/[^/]+\//, "~/")
+    .replace(/^[A-Za-z]:\\Users\\[^\\]+\\/, "~\\");
+}
+
 function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
   const units = ["B", "KiB", "MiB", "GiB"];
@@ -159,7 +166,7 @@ function TinyAsrPage() {
           </div>
           <div className="min-w-0 flex-1">
             <h1 className="flex flex-wrap items-center gap-2 text-lg font-semibold">
-              TinyASR
+              TinyASR Local
               {status ? <StatusPill ready={status.ready} /> : null}
             </h1>
             <p className="text-sm text-muted-foreground">
@@ -238,7 +245,7 @@ function TinyAsrPage() {
             <CheckRow
               ok={status?.binary.found === true}
               label="Rust inference binary"
-              value={status?.binary.path ?? "not built — run npm run setup"}
+              value={status?.binary.path ? shortPath(status.binary.path) : "not built — run npm run setup"}
             />
             <CheckRow
               ok={(status?.models.packsInstalled ?? 0) > 0}
@@ -284,7 +291,7 @@ function TinyAsrPage() {
           ) : null}
 
           <p className="mt-3 text-xs text-muted-foreground">
-            Models directory: <code className="break-all rounded bg-muted px-1 py-0.5">{status?.models.dir ?? "…"}</code>
+            Models directory: <code className="break-all rounded bg-muted px-1 py-0.5">{status?.models.dir ? shortPath(status.models.dir) : "…"}</code>
           </p>
         </section>
 
@@ -311,8 +318,8 @@ function TinyAsrPage() {
             </div>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            Change these in Settings → Installed plugins → TinyASR, or with{" "}
-            <code className="rounded bg-muted px-1 py-0.5">bb plugin config tinyasr</code>.
+            Change these in Settings → Installed plugins → TinyASR Local, or with{" "}
+            <code className="rounded bg-muted px-1 py-0.5">bb plugin config {pluginId}</code>.
           </p>
         </section>
 
@@ -370,7 +377,7 @@ function TinyAsrPage() {
 export default definePluginApp((app) => {
   app.slots.navPanel({
     id: "tinyasr",
-    title: "TinyASR",
+    title: "TinyASR Local",
     icon: "Mic",
     path: "tinyasr",
     component: TinyAsrPage,

@@ -15,7 +15,7 @@ cargo build --release --manifest-path native/Cargo.toml
 
 if [[ -z "${BB_TINYASR_MODELS_DIR:-}" ]]; then
   if [[ "$(uname -s)" == "Darwin" || "$(uname -s)" == "Linux" ]]; then
-    BB_TINYASR_MODELS_DIR="${HOME}/.bb/plugins/tinyasr/files/models"
+    BB_TINYASR_MODELS_DIR="${HOME}/.bb/plugins/tinyasr-local/files/models"
   else
     echo "error: set BB_TINYASR_MODELS_DIR to BB's plugin files directory" >&2
     exit 1
@@ -26,4 +26,4 @@ echo "==> Downloading all TinyASR language packs into ${BB_TINYASR_MODELS_DIR}"
 node scripts/fetch-models.mjs --models-dir "${BB_TINYASR_MODELS_DIR}" "$@"
 
 echo "==> Done. Install the plugin with 'bb plugin install .', then select voice input:"
-echo "    bb settings ai-services set voice tinyasr --plugin tinyasr"
+echo "    bb settings ai-services set voice tinyasr --plugin tinyasr-local"

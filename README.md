@@ -1,4 +1,4 @@
-# bb-plugin-tinyasr
+# bb-plugin-tinyasr-local
 
 Local, offline speech-to-text for [bb](https://getbb.app) using
 [TinyASR](https://github.com/dkaraush/tinyasr) from TelegramMessenger.
@@ -39,12 +39,12 @@ npm install
 npm run setup          # cargo build --release + download all models
 bb plugin install . --yes
 bb plugin build
-bb settings ai-services set voice tinyasr --plugin tinyasr
+bb settings ai-services set voice tinyasr --plugin tinyasr-local
 ```
 
 `npm run setup` runs `scripts/setup.sh`, which builds
 `native/target/release/tinyasr-native` and downloads models into BB's plugin
-data directory (`~/.bb/plugins/tinyasr/files/models` on macOS/Linux; override
+data directory (`~/.bb/plugins/tinyasr-local/files/models` on macOS/Linux; override
 with `BB_TINYASR_MODELS_DIR`). If you prefer the plugin's own commands:
 
 ```bash
@@ -54,7 +54,7 @@ bb tinyasr languages --all
 bb voice transcribe sample.webm  # uses the selected voice service
 ```
 
-After installation, open **TinyASR** in the sidebar to see status, press
+After installation, open **TinyASR Local** in the sidebar to see status, press
 **Use TinyASR for voice input**, and use the microphone in any composer.
 For an agent-oriented guide, see [`skills/tinyasr/SKILL.md`](skills/tinyasr/SKILL.md).
 
@@ -76,8 +76,8 @@ For an agent-oriented guide, see [`skills/tinyasr/SKILL.md`](skills/tinyasr/SKIL
 | `threads` | `4` | TinyASR worker threads (1–32). |
 | `beam` | `4` | Full-context beam width (1–8; 1 = greedy/fastest). |
 
-Edit in **Settings → Installed plugins → TinyASR** or with
-`bb plugin config tinyasr set <key> <value>`.
+Edit in **Settings → Installed plugins → TinyASR Local** or with
+`bb plugin config tinyasr-local set <key> <value>`.
 
 ## How it works
 
