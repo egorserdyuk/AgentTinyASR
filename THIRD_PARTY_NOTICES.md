@@ -26,6 +26,16 @@ drives it through `native/src/main.rs`, the plugin's own Apache-2.0 bridge code.
 The Hugging Face `LICENSE` file is the same Apache License 2.0 text (its only
 difference from the GitHub file is a missing final newline).
 
+**License history:** TinyASR's initial release (2026-12-17, Hugging Face
+revision `444b8ff30da9…`) was GPL-3.0. It was relicensed to Apache-2.0 on
+2026-12-29 (GitHub commit `ded454fb883c` at 12:33 UTC; Hugging Face commit
+`044d057f3a5b` "Update LICENSE" at 12:40 UTC). Both revisions pinned here are
+after that change; older revisions remain GPL-3.0 and are not used. The model
+downloader refuses any revision whose Hugging Face metadata does not declare
+`apache-2.0`. See
+[`licenses/TINYASR-LICENSE-AUDIT.md`](licenses/TINYASR-LICENSE-AUDIT.md) for
+the full evidence table.
+
 `scripts/fetch-models.mjs` / the plugin's model downloader fetch the model
 collection directly from that Hugging Face revision and write the upstream
 license and attribution into the models directory on every run:

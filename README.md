@@ -149,8 +149,13 @@ upstream GitHub `LICENSE`; see also [`NOTICE`](NOTICE),
 - Silero VAD is MIT (`licenses/Silero-VAD-LICENSE`); training-data attribution
   (YODAS v3, CC BY 3.0; kotib.ai) and all Rust/npm dependency licenses are
   listed in `THIRD_PARTY_NOTICES.md`.
-- No GPL/LGPL/AGPL code is vendored, linked, or bundled. Models are not
-  committed to Git. `ffmpeg` is optional, external, and not redistributed.
+- No GPL/LGPL/AGPL code is vendored, linked, or bundled. TinyASR's initial
+  release was GPL-3.0, but it was relicensed to Apache-2.0 on 2026-12-29; both
+  revisions pinned here are after that change, the model downloader refuses
+  revisions whose Hugging Face metadata is not `apache-2.0`, and full evidence
+  is in [`licenses/TINYASR-LICENSE-AUDIT.md`](licenses/TINYASR-LICENSE-AUDIT.md).
+- Models are not committed to Git. `ffmpeg` is optional, external, and not
+  redistributed.
 
 ## Limitations
 

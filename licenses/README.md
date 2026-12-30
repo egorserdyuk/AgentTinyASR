@@ -18,6 +18,11 @@
 - **Third-party source/binary dependencies:** [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)
   and [`NOTICE`](../NOTICE).
 
-No GPL, LGPL, or AGPL code is vendored, linked, or bundled. The optional
-`ffmpeg` executable is not redistributed; it is invoked as an external process
-only when already installed on the host.
+No GPL, LGPL, or AGPL code is vendored, linked, or bundled. TinyASR's initial
+release was GPL-3.0, but it was relicensed to Apache-2.0 on 2026-12-29; both
+revisions pinned here are after that change, and the downloader verifies the
+Hugging Face metadata says `apache-2.0` before fetching. Full evidence:
+[`TINYASR-LICENSE-AUDIT.md`](TINYASR-LICENSE-AUDIT.md).
+
+The optional `ffmpeg` executable is not redistributed; it is invoked as an
+external process only when already installed on the host.
