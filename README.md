@@ -113,6 +113,15 @@ the plugin root (or `BB_TINYASR_NATIVE`). On first use after a manual build it
 is invoked per transcription; model loading is fast (a few hundred ms) and
 inference is typically many times faster than real time on Apple Silicon.
 
+## Benchmarks
+
+A small synthetic benchmark (Apple M4, 4 threads, default `beam=4`) and
+language-identification sweep are in [`benchmarks/RESULTS.md`](benchmarks/RESULTS.md):
+30 s of Russian audio transcribes in ~0.32–0.41 s (75–96× realtime) with
+~180–240 MiB peak RSS, 16/16 longer TTS sentences detected correctly, and
+27/33 short synthetic phrases matched at base-language level (24/33 exact).
+See the document for tables, upstream reference speeds, and caveats.
+
 ## Licensing
 
 This plugin is licensed under the **Apache License 2.0** — see
