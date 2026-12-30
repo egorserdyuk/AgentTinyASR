@@ -1,0 +1,1774 @@
+{
+  "environment": {
+    "date": "2026-12-30",
+    "generatedAt": "2026-12-30T10:52:10.405Z",
+    "os": "macOS 27.3.1 (26C91)",
+    "kernel": "Darwin 27.3.0 arm64",
+    "cpu": "Apple M4",
+    "coresLogical": 10,
+    "coresPerformance": 4,
+    "memoryBytes": 17179869184,
+    "node": "v24.21.0",
+    "nativeBinary": "native/target/release/tinyasr-native",
+    "nativeBridgeVersion": "0.1.0",
+    "tinyasrApiVersion": 10,
+    "tinyasrVendoredCommit": "c2e03f26442ab2e4b9e14c3919a85eede2f86d84",
+    "modelsRevision": "0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239",
+    "modelsDir": "~/.bb/plugins/tinyasr/files/models",
+    "pluginCommit": "148db49"
+  },
+  "settings": {
+    "trialsPerSpeedCase": 5,
+    "threadsDefault": 4,
+    "beamDefault": 4,
+    "languageDefault": "auto"
+  },
+  "speed": [
+    {
+      "id": "wav-5s-auto-t4-b4",
+      "label": "5 s WAV · auto language · 4 threads · beam 4",
+      "note": "Default path, includes tinylid spoken-language detection",
+      "input": "ru-5s.wav",
+      "audioSeconds": 5.0748125,
+      "trials": 5,
+      "metrics": {
+        "elapsedMs": {
+          "median": 151.31287500000002,
+          "min": 149.96212500000001,
+          "max": 152.678708
+        },
+        "loadMs": {
+          "median": 72.12375,
+          "min": 71.88841699999999,
+          "max": 72.69229200000001
+        },
+        "decodeMs": {
+          "median": 55.55825,
+          "min": 53.476375,
+          "max": 56.19325
+        },
+        "realtimeFactor": {
+          "median": 33.53853728573989,
+          "min": 33.23850827975306,
+          "max": 33.84062809192654
+        },
+        "wallSeconds": {
+          "median": 0.15,
+          "min": 0.15,
+          "max": 0.15
+        },
+        "cpuSeconds": {
+          "median": 0.31,
+          "min": 0.3,
+          "max": 0.31
+        },
+        "userSeconds": {
+          "median": 0.29
+        },
+        "sysSeconds": {
+          "median": 0.02
+        },
+        "peakRssBytes": {
+          "median": 95567872,
+          "max": 95928320
+        }
+      },
+      "runs": [
+        {
+          "elapsedMs": 151.964666,
+          "loadMs": 71.88841699999999,
+          "decodeMs": 55.759209,
+          "durationSeconds": 5.0748125,
+          "realtimeFactor": 33.394687288688544,
+          "wallSeconds": 0.15,
+          "userSeconds": 0.29,
+          "sysSeconds": 0.02,
+          "peakRssBytes": 95567872,
+          "detectedLanguage": "ru",
+          "languageProbability": 0.8374873399734497,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 150.915917,
+          "loadMs": 71.913667,
+          "decodeMs": 55.073792000000005,
+          "durationSeconds": 5.0748125,
+          "realtimeFactor": 33.626754558964116,
+          "wallSeconds": 0.15,
+          "userSeconds": 0.29,
+          "sysSeconds": 0.01,
+          "peakRssBytes": 95600640,
+          "detectedLanguage": "ru",
+          "languageProbability": 0.8374873399734497,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 152.678708,
+          "loadMs": 72.69229200000001,
+          "decodeMs": 56.19325,
+          "durationSeconds": 5.0748125,
+          "realtimeFactor": 33.23850827975306,
+          "wallSeconds": 0.15,
+          "userSeconds": 0.29,
+          "sysSeconds": 0.02,
+          "peakRssBytes": 95338496,
+          "detectedLanguage": "ru",
+          "languageProbability": 0.8374873399734497,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 149.96212500000001,
+          "loadMs": 72.16225,
+          "decodeMs": 53.476375,
+          "durationSeconds": 5.0748125,
+          "realtimeFactor": 33.84062809192654,
+          "wallSeconds": 0.15,
+          "userSeconds": 0.29,
+          "sysSeconds": 0.01,
+          "peakRssBytes": 95928320,
+          "detectedLanguage": "ru",
+          "languageProbability": 0.8374873399734497,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 151.31287500000002,
+          "loadMs": 72.12375,
+          "decodeMs": 55.55825,
+          "durationSeconds": 5.0748125,
+          "realtimeFactor": 33.53853728573989,
+          "wallSeconds": 0.15,
+          "userSeconds": 0.29,
+          "sysSeconds": 0.02,
+          "peakRssBytes": 95436800,
+          "detectedLanguage": "ru",
+          "languageProbability": 0.8374873399734497,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода."
+        }
+      ]
+    },
+    {
+      "id": "wav-5s-forced-ru-t4-b4",
+      "label": "5 s WAV · forced ru · 4 threads · beam 4",
+      "note": "Same clip, language fixed (no tinylid)",
+      "input": "ru-5s.wav",
+      "audioSeconds": 5.0748125,
+      "trials": 5,
+      "metrics": {
+        "elapsedMs": {
+          "median": 129.516917,
+          "min": 128.391708,
+          "max": 130.215208
+        },
+        "loadMs": {
+          "median": 72.642958,
+          "min": 72.44420799999999,
+          "max": 73.315375
+        },
+        "decodeMs": {
+          "median": 55.45725,
+          "min": 54.552875,
+          "max": 56.079792000000005
+        },
+        "realtimeFactor": {
+          "median": 39.18262276116408,
+          "min": 38.972502351645446,
+          "max": 39.52601440585244
+        },
+        "wallSeconds": {
+          "median": 0.13,
+          "min": 0.13,
+          "max": 0.13
+        },
+        "cpuSeconds": {
+          "median": 0.26,
+          "min": 0.26,
+          "max": 0.26
+        },
+        "userSeconds": {
+          "median": 0.25
+        },
+        "sysSeconds": {
+          "median": 0.01
+        },
+        "peakRssBytes": {
+          "median": 93667328,
+          "max": 94191616
+        }
+      },
+      "runs": [
+        {
+          "elapsedMs": 130.215208,
+          "loadMs": 73.315375,
+          "decodeMs": 55.45725,
+          "durationSeconds": 5.0748125,
+          "realtimeFactor": 38.972502351645446,
+          "wallSeconds": 0.13,
+          "userSeconds": 0.25,
+          "sysSeconds": 0.01,
+          "peakRssBytes": 93798400,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 128.42879200000002,
+          "loadMs": 72.558042,
+          "decodeMs": 54.552875,
+          "durationSeconds": 5.0748125,
+          "realtimeFactor": 39.51460121185286,
+          "wallSeconds": 0.13,
+          "userSeconds": 0.25,
+          "sysSeconds": 0.01,
+          "peakRssBytes": 93372416,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 129.516917,
+          "loadMs": 72.646292,
+          "decodeMs": 55.540167000000004,
+          "durationSeconds": 5.0748125,
+          "realtimeFactor": 39.18262276116408,
+          "wallSeconds": 0.13,
+          "userSeconds": 0.25,
+          "sysSeconds": 0.01,
+          "peakRssBytes": 93650944,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 130.02562500000002,
+          "loadMs": 72.642958,
+          "decodeMs": 56.079792000000005,
+          "durationSeconds": 5.0748125,
+          "realtimeFactor": 39.02932595017328,
+          "wallSeconds": 0.13,
+          "userSeconds": 0.25,
+          "sysSeconds": 0.01,
+          "peakRssBytes": 94191616,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 128.391708,
+          "loadMs": 72.44420799999999,
+          "decodeMs": 54.673333,
+          "durationSeconds": 5.0748125,
+          "realtimeFactor": 39.52601440585244,
+          "wallSeconds": 0.13,
+          "userSeconds": 0.25,
+          "sysSeconds": 0.01,
+          "peakRssBytes": 93667328,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода."
+        }
+      ]
+    },
+    {
+      "id": "webm-5s-auto-t4-b4",
+      "label": "5 s WebM/Opus · auto language · 4 threads · beam 4",
+      "note": "Composer-mic format; includes ffmpeg decode",
+      "input": "ru-5s.webm",
+      "audioSeconds": 5.0748125,
+      "trials": 5,
+      "metrics": {
+        "elapsedMs": {
+          "median": 177.141958,
+          "min": 176.57083400000002,
+          "max": 188.71937499999999
+        },
+        "loadMs": {
+          "median": 72.582792,
+          "min": 72.439875,
+          "max": 72.879542
+        },
+        "decodeMs": {
+          "median": 54.397209000000004,
+          "min": 53.743458000000004,
+          "max": 66.111084
+        },
+        "realtimeFactor": {
+          "median": 28.64828049377212,
+          "min": 26.890786915757857,
+          "max": 28.74094427169098
+        },
+        "wallSeconds": {
+          "median": 0.18,
+          "min": 0.17,
+          "max": 0.19
+        },
+        "cpuSeconds": {
+          "median": 0.34,
+          "min": 0.34,
+          "max": 0.37
+        },
+        "userSeconds": {
+          "median": 0.32
+        },
+        "sysSeconds": {
+          "median": 0.02
+        },
+        "peakRssBytes": {
+          "median": 95600640,
+          "max": 96059392
+        }
+      },
+      "runs": [
+        {
+          "elapsedMs": 177.141958,
+          "loadMs": 72.879542,
+          "decodeMs": 54.015875,
+          "durationSeconds": 5.0748125,
+          "realtimeFactor": 28.64828049377212,
+          "wallSeconds": 0.18,
+          "userSeconds": 0.32,
+          "sysSeconds": 0.02,
+          "peakRssBytes": 95600640,
+          "detectedLanguage": "ru",
+          "languageProbability": 0.9190369248390198,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 176.57083400000002,
+          "loadMs": 72.582792,
+          "decodeMs": 53.743458000000004,
+          "durationSeconds": 5.0748125,
+          "realtimeFactor": 28.74094427169098,
+          "wallSeconds": 0.17,
+          "userSeconds": 0.32,
+          "sysSeconds": 0.02,
+          "peakRssBytes": 95764480,
+          "detectedLanguage": "ru",
+          "languageProbability": 0.9190369248390198,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 177.077333,
+          "loadMs": 72.439875,
+          "decodeMs": 54.397209000000004,
+          "durationSeconds": 5.0748125,
+          "realtimeFactor": 28.65873578522893,
+          "wallSeconds": 0.18,
+          "userSeconds": 0.32,
+          "sysSeconds": 0.02,
+          "peakRssBytes": 95436800,
+          "detectedLanguage": "ru",
+          "languageProbability": 0.9190369248390198,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 177.619792,
+          "loadMs": 72.448,
+          "decodeMs": 55.408083,
+          "durationSeconds": 5.0748125,
+          "realtimeFactor": 28.571210690304156,
+          "wallSeconds": 0.18,
+          "userSeconds": 0.32,
+          "sysSeconds": 0.02,
+          "peakRssBytes": 95551488,
+          "detectedLanguage": "ru",
+          "languageProbability": 0.9190369248390198,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 188.71937499999999,
+          "loadMs": 72.716042,
+          "decodeMs": 66.111084,
+          "durationSeconds": 5.0748125,
+          "realtimeFactor": 26.890786915757857,
+          "wallSeconds": 0.19,
+          "userSeconds": 0.35,
+          "sysSeconds": 0.02,
+          "peakRssBytes": 96059392,
+          "detectedLanguage": "ru",
+          "languageProbability": 0.9190369248390198,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода."
+        }
+      ]
+    },
+    {
+      "id": "wav-30s-auto-t4-b4",
+      "label": "30 s WAV · auto language · 4 threads · beam 4",
+      "note": "6 × the 5 s clip; steady-state throughput",
+      "input": "ru-30s.wav",
+      "audioSeconds": 30.448875,
+      "trials": 5,
+      "metrics": {
+        "elapsedMs": {
+          "median": 428.777459,
+          "min": 423.831208,
+          "max": 433.297292
+        },
+        "loadMs": {
+          "median": 73.04970800000001,
+          "min": 72.502625,
+          "max": 74.00941599999999
+        },
+        "decodeMs": {
+          "median": 249.46812500000001,
+          "min": 245.306667,
+          "max": 252.68475
+        },
+        "realtimeFactor": {
+          "median": 71.01323626249672,
+          "min": 70.27247933965855,
+          "max": 71.84198432126782
+        },
+        "wallSeconds": {
+          "median": 0.43,
+          "min": 0.42,
+          "max": 0.43
+        },
+        "cpuSeconds": {
+          "median": 1.21,
+          "min": 1.21,
+          "max": 1.23
+        },
+        "userSeconds": {
+          "median": 1.17
+        },
+        "sysSeconds": {
+          "median": 0.05
+        },
+        "peakRssBytes": {
+          "median": 254214144,
+          "max": 255524864
+        }
+      },
+      "runs": [
+        {
+          "elapsedMs": 427.367,
+          "loadMs": 72.502625,
+          "decodeMs": 248.88025,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 71.24760451789679,
+          "wallSeconds": 0.43,
+          "userSeconds": 1.16,
+          "sysSeconds": 0.05,
+          "peakRssBytes": 255344640,
+          "detectedLanguage": "ru",
+          "languageProbability": 0.727003276348114,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода.\n\nПривет! Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 431.955708,
+          "loadMs": 74.00941599999999,
+          "decodeMs": 252.203375,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 70.49073420277618,
+          "wallSeconds": 0.43,
+          "userSeconds": 1.18,
+          "sysSeconds": 0.05,
+          "peakRssBytes": 254214144,
+          "detectedLanguage": "ru",
+          "languageProbability": 0.727003276348114,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода.\n\nПривет! Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 423.831208,
+          "loadMs": 72.833916,
+          "decodeMs": 245.306667,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 71.84198432126782,
+          "wallSeconds": 0.42,
+          "userSeconds": 1.17,
+          "sysSeconds": 0.04,
+          "peakRssBytes": 255524864,
+          "detectedLanguage": "ru",
+          "languageProbability": 0.727003276348114,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода.\n\nПривет! Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 433.297292,
+          "loadMs": 73.04970800000001,
+          "decodeMs": 252.68475,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 70.27247933965855,
+          "wallSeconds": 0.43,
+          "userSeconds": 1.17,
+          "sysSeconds": 0.05,
+          "peakRssBytes": 253067264,
+          "detectedLanguage": "ru",
+          "languageProbability": 0.727003276348114,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода.\n\nПривет! Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 428.777459,
+          "loadMs": 73.198542,
+          "decodeMs": 249.46812500000001,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 71.01323626249672,
+          "wallSeconds": 0.43,
+          "userSeconds": 1.16,
+          "sysSeconds": 0.05,
+          "peakRssBytes": 251805696,
+          "detectedLanguage": "ru",
+          "languageProbability": 0.727003276348114,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода.\n\nПривет! Это проверка локального распознавания речи. Сегодня хорошая погода."
+        }
+      ]
+    },
+    {
+      "id": "wav-30s-forced-ru-t4-b4",
+      "label": "30 s WAV · forced ru · 4 threads · beam 4",
+      "note": "4 threads, default beam",
+      "input": "ru-30s.wav",
+      "audioSeconds": 30.448875,
+      "trials": 5,
+      "metrics": {
+        "elapsedMs": {
+          "median": 327.922375,
+          "min": 324.683834,
+          "max": 334.012875
+        },
+        "loadMs": {
+          "median": 73.425583,
+          "min": 73.389708,
+          "max": 73.66395800000001
+        },
+        "decodeMs": {
+          "median": 250.95337499999997,
+          "min": 247.947417,
+          "max": 257.222625
+        },
+        "realtimeFactor": {
+          "median": 92.85391092937772,
+          "min": 91.16078235008156,
+          "max": 93.78007714421655
+        },
+        "wallSeconds": {
+          "median": 0.33,
+          "min": 0.32,
+          "max": 0.33
+        },
+        "cpuSeconds": {
+          "median": 0.9600000000000001,
+          "min": 0.9500000000000001,
+          "max": 0.99
+        },
+        "userSeconds": {
+          "median": 0.92
+        },
+        "sysSeconds": {
+          "median": 0.04
+        },
+        "peakRssBytes": {
+          "median": 187219968,
+          "max": 193511424
+        }
+      },
+      "runs": [
+        {
+          "elapsedMs": 334.012875,
+          "loadMs": 73.401334,
+          "decodeMs": 257.222625,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 91.16078235008156,
+          "wallSeconds": 0.33,
+          "userSeconds": 0.94,
+          "sysSeconds": 0.05,
+          "peakRssBytes": 187170816,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода.\n\nПривет! Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 324.683834,
+          "loadMs": 73.425583,
+          "decodeMs": 247.947417,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 93.78007714421655,
+          "wallSeconds": 0.32,
+          "userSeconds": 0.91,
+          "sysSeconds": 0.04,
+          "peakRssBytes": 187219968,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода.\n\nПривет! Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 327.922375,
+          "loadMs": 73.66395800000001,
+          "decodeMs": 250.95337499999997,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 92.85391092937772,
+          "wallSeconds": 0.33,
+          "userSeconds": 0.92,
+          "sysSeconds": 0.04,
+          "peakRssBytes": 189087744,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода.\n\nПривет! Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 332.729334,
+          "loadMs": 73.389708,
+          "decodeMs": 255.98850000000002,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 91.5124453679819,
+          "wallSeconds": 0.33,
+          "userSeconds": 0.93,
+          "sysSeconds": 0.05,
+          "peakRssBytes": 193511424,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода.\n\nПривет! Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 325.614459,
+          "loadMs": 73.62766599999999,
+          "decodeMs": 248.642084,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 93.51204824721864,
+          "wallSeconds": 0.32,
+          "userSeconds": 0.91,
+          "sysSeconds": 0.04,
+          "peakRssBytes": 185974784,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода.\n\nПривет! Это проверка локального распознавания речи. Сегодня хорошая погода."
+        }
+      ]
+    },
+    {
+      "id": "wav-30s-forced-ru-t1-b4",
+      "label": "30 s WAV · forced ru · 1 thread · beam 4",
+      "note": "Single-thread baseline",
+      "input": "ru-30s.wav",
+      "audioSeconds": 30.448875,
+      "trials": 5,
+      "metrics": {
+        "elapsedMs": {
+          "median": 622.162041,
+          "min": 620.144208,
+          "max": 622.271041
+        },
+        "loadMs": {
+          "median": 73.047375,
+          "min": 72.84125,
+          "max": 73.447458
+        },
+        "decodeMs": {
+          "median": 545.639542,
+          "min": 543.8829579999999,
+          "max": 546.0315
+        },
+        "realtimeFactor": {
+          "median": 48.940425473498145,
+          "min": 48.931852832277315,
+          "max": 49.0996684435695
+        },
+        "wallSeconds": {
+          "median": 0.62,
+          "min": 0.62,
+          "max": 0.62
+        },
+        "cpuSeconds": {
+          "median": 0.61,
+          "min": 0.61,
+          "max": 0.61
+        },
+        "userSeconds": {
+          "median": 0.6
+        },
+        "sysSeconds": {
+          "median": 0.01
+        },
+        "peakRssBytes": {
+          "median": 153600000,
+          "max": 153681920
+        }
+      },
+      "runs": [
+        {
+          "elapsedMs": 620.144208,
+          "loadMs": 73.047375,
+          "decodeMs": 543.8829579999999,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 49.0996684435695,
+          "wallSeconds": 0.62,
+          "userSeconds": 0.6,
+          "sysSeconds": 0.01,
+          "peakRssBytes": 153665536,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода.\n\nПривет! Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 622.259875,
+          "loadMs": 72.84125,
+          "decodeMs": 545.7363750000001,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 48.93273087871848,
+          "wallSeconds": 0.62,
+          "userSeconds": 0.6,
+          "sysSeconds": 0.01,
+          "peakRssBytes": 153419776,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода.\n\nПривет! Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 622.162041,
+          "loadMs": 72.95133299999999,
+          "decodeMs": 546.0315,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 48.940425473498145,
+          "wallSeconds": 0.62,
+          "userSeconds": 0.6,
+          "sysSeconds": 0.01,
+          "peakRssBytes": 153567232,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода.\n\nПривет! Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 622.271041,
+          "loadMs": 73.447458,
+          "decodeMs": 545.639542,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 48.931852832277315,
+          "wallSeconds": 0.62,
+          "userSeconds": 0.6,
+          "sysSeconds": 0.01,
+          "peakRssBytes": 153681920,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода.\n\nПривет! Это проверка локального распознавания речи. Сегодня хорошая погода."
+        },
+        {
+          "elapsedMs": 621.915375,
+          "loadMs": 73.100375,
+          "decodeMs": 545.559333,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 48.95983637645234,
+          "wallSeconds": 0.62,
+          "userSeconds": 0.6,
+          "sysSeconds": 0.01,
+          "peakRssBytes": 153600000,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода.\n\nПривет! Это проверка локального распознавания речи. Сегодня хорошая погода."
+        }
+      ]
+    },
+    {
+      "id": "wav-30s-forced-ru-t4-b1",
+      "label": "30 s WAV · forced ru · 4 threads · beam 1",
+      "note": "Greedy full-context pass (fastest)",
+      "input": "ru-30s.wav",
+      "audioSeconds": 30.448875,
+      "trials": 5,
+      "metrics": {
+        "elapsedMs": {
+          "median": 216.144833,
+          "min": 215.633208,
+          "max": 223.24295899999998
+        },
+        "loadMs": {
+          "median": 73.409084,
+          "min": 73.24770799999999,
+          "max": 73.462916
+        },
+        "decodeMs": {
+          "median": 139.604208,
+          "min": 138.688208,
+          "max": 146.633625
+        },
+        "realtimeFactor": {
+          "median": 140.87255557943408,
+          "min": 136.39343940070245,
+          "max": 141.20679872276446
+        },
+        "wallSeconds": {
+          "median": 0.21,
+          "min": 0.21,
+          "max": 0.22
+        },
+        "cpuSeconds": {
+          "median": 0.54,
+          "min": 0.53,
+          "max": 0.56
+        },
+        "userSeconds": {
+          "median": 0.52
+        },
+        "sysSeconds": {
+          "median": 0.02
+        },
+        "peakRssBytes": {
+          "median": 185663488,
+          "max": 187678720
+        }
+      },
+      "runs": [
+        {
+          "elapsedMs": 217.008667,
+          "loadMs": 73.421292,
+          "decodeMs": 140.331875,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 140.31179224744972,
+          "wallSeconds": 0.22,
+          "userSeconds": 0.52,
+          "sysSeconds": 0.02,
+          "peakRssBytes": 184991744,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Хорошая погода! Привет! Это проверка локального распознавания речи!\n\nСегодня хорошая погода! Привет! Это проверка локального распознавания речи! Сегодня хорошая погода!"
+        },
+        {
+          "elapsedMs": 215.633208,
+          "loadMs": 73.409084,
+          "decodeMs": 138.688208,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 141.20679872276446,
+          "wallSeconds": 0.21,
+          "userSeconds": 0.51,
+          "sysSeconds": 0.02,
+          "peakRssBytes": 184139776,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Хорошая погода! Привет! Это проверка локального распознавания речи!\n\nСегодня хорошая погода! Привет! Это проверка локального распознавания речи! Сегодня хорошая погода!"
+        },
+        {
+          "elapsedMs": 223.24295899999998,
+          "loadMs": 73.35816700000001,
+          "decodeMs": 146.633625,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 136.39343940070245,
+          "wallSeconds": 0.22,
+          "userSeconds": 0.54,
+          "sysSeconds": 0.02,
+          "peakRssBytes": 187678720,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Хорошая погода! Привет! Это проверка локального распознавания речи!\n\nСегодня хорошая погода! Привет! Это проверка локального распознавания речи! Сегодня хорошая погода!"
+        },
+        {
+          "elapsedMs": 216.118792,
+          "loadMs": 73.462916,
+          "decodeMs": 139.129042,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 140.88952986559354,
+          "wallSeconds": 0.21,
+          "userSeconds": 0.51,
+          "sysSeconds": 0.02,
+          "peakRssBytes": 186957824,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Хорошая погода! Привет! Это проверка локального распознавания речи!\n\nСегодня хорошая погода! Привет! Это проверка локального распознавания речи! Сегодня хорошая погода!"
+        },
+        {
+          "elapsedMs": 216.144833,
+          "loadMs": 73.24770799999999,
+          "decodeMs": 139.604208,
+          "durationSeconds": 30.448875,
+          "realtimeFactor": 140.87255557943408,
+          "wallSeconds": 0.21,
+          "userSeconds": 0.52,
+          "sysSeconds": 0.02,
+          "peakRssBytes": 185663488,
+          "detectedLanguage": "ru",
+          "languageProbability": null,
+          "text": "Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Сегодня хорошая погода. Привет! Это проверка локального распознавания речи. Хорошая погода! Привет! Это проверка локального распознавания речи!\n\nСегодня хорошая погода! Привет! Это проверка локального распознавания речи! Сегодня хорошая погода!"
+        }
+      ]
+    }
+  ],
+  "languageIdentification": {
+    "short": {
+      "summary": {
+        "name": "short-prompts",
+        "tested": 33,
+        "skipped": [],
+        "exactCount": 24,
+        "exactAccuracy": 0.7272727272727273,
+        "baseCount": 26,
+        "baseAccuracy": 0.7878787878787878,
+        "probabilityMedian": 0.7494823932647705,
+        "probabilityMin": 0.08109556883573532,
+        "probabilityMax": 0.9752856492996216,
+        "elapsedMsMedian": 194.99875,
+        "elapsedMsMin": 140.699917,
+        "elapsedMsMax": 283.661167,
+        "durationSecondsMedian": 4.2384375
+      },
+      "rows": [
+        {
+          "locale": "ar_001",
+          "voice": "Majed",
+          "expected": "ar",
+          "detected": "ar",
+          "probability": 0.9387229084968567,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 4.629125,
+          "elapsedMs": 197.217875,
+          "loadMs": 125.73037500000001,
+          "decodeMs": 48.071957999999995,
+          "realtimeFactor": 23.472137097106437,
+          "wallSeconds": 0.2,
+          "peakRssBytes": 116326400,
+          "text": "مرحبا، اسمي ماجد، مرحبا، اسمي ماجد."
+        },
+        {
+          "locale": "cs_CZ",
+          "voice": "Zuzana",
+          "expected": "cs",
+          "detected": "cs",
+          "probability": 0.429578959941864,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 3.8778125,
+          "elapsedMs": 182.99354200000002,
+          "loadMs": 115.60179199999999,
+          "decodeMs": 45.606291999999996,
+          "realtimeFactor": 21.190980062017704,
+          "wallSeconds": 0.18,
+          "peakRssBytes": 96845824,
+          "text": "Ahoj, já jsem Zuzana. Ahoj, já jsem Zuzana."
+        },
+        {
+          "locale": "da_DK",
+          "voice": "Sara",
+          "expected": "da",
+          "detected": "tk",
+          "probability": 0.8394003510475159,
+          "exact": false,
+          "baseMatch": false,
+          "durationSeconds": 3.2533125,
+          "elapsedMs": 194.748042,
+          "loadMs": 120.21412500000001,
+          "decodeMs": 54.300042,
+          "realtimeFactor": 16.705238556390725,
+          "wallSeconds": 0.19,
+          "peakRssBytes": 92078080,
+          "text": "Hi, ýa he goşgaga, haý, ýa hingoşaga."
+        },
+        {
+          "locale": "de_DE",
+          "voice": "Anna",
+          "expected": "de",
+          "detected": "de",
+          "probability": 0.1657753437757492,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 3.5304375,
+          "elapsedMs": 201.227541,
+          "loadMs": 137.394625,
+          "decodeMs": 42.311791,
+          "realtimeFactor": 17.544504506965076,
+          "wallSeconds": 0.2,
+          "peakRssBytes": 90521600,
+          "text": "Hallo, ich heiße Anna. Hallo, ich heiße Anna."
+        },
+        {
+          "locale": "el_GR",
+          "voice": "Melina",
+          "expected": "el",
+          "detected": "el",
+          "probability": 0.7605061531066895,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 5.016875,
+          "elapsedMs": 221.028625,
+          "loadMs": 120.272459,
+          "decodeMs": 77.153459,
+          "realtimeFactor": 22.697851918501506,
+          "wallSeconds": 0.22,
+          "peakRssBytes": 96796672,
+          "text": "Χαίρετε. Το όνομά μου είναι Μελίνα. Χαίρετε. Το όνομά μου είναι Μελίνα."
+        },
+        {
+          "locale": "en_US",
+          "voice": "Samantha",
+          "expected": "en",
+          "detected": "my",
+          "probability": 0.45802924036979675,
+          "exact": false,
+          "baseMatch": false,
+          "durationSeconds": 4.2576875,
+          "elapsedMs": 205.696125,
+          "loadMs": 116.38104200000001,
+          "decodeMs": 66.427333,
+          "realtimeFactor": 20.698919340361904,
+          "wallSeconds": 0.2,
+          "peakRssBytes": 90324992,
+          "text": "Hello, my name is Samanta. Hello, my name is Samanta."
+        },
+        {
+          "locale": "es_ES",
+          "voice": "Mónica",
+          "expected": "es",
+          "detected": "es",
+          "probability": 0.22923369705677032,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 3.2475,
+          "elapsedMs": 172.65295899999998,
+          "loadMs": 115.028583,
+          "decodeMs": 36.835834,
+          "realtimeFactor": 18.80940829980215,
+          "wallSeconds": 0.17,
+          "peakRssBytes": 93618176,
+          "text": "Hola, media mamónica. Hola, media mamónica."
+        },
+        {
+          "locale": "fi_FI",
+          "voice": "Satu",
+          "expected": "fi",
+          "detected": "fi",
+          "probability": 0.22993041574954987,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 3.08375,
+          "elapsedMs": 170.239875,
+          "loadMs": 118.14574999999999,
+          "decodeMs": 32.094042,
+          "realtimeFactor": 18.114146289169913,
+          "wallSeconds": 0.17,
+          "peakRssBytes": 88129536,
+          "text": "Hei, nimeni on Satu, hei, nimeni on Satu!"
+        },
+        {
+          "locale": "fr_FR",
+          "voice": "Jacques",
+          "expected": "fr",
+          "detected": "fr",
+          "probability": 0.8816216588020325,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 4.2181875,
+          "elapsedMs": 140.699917,
+          "loadMs": 71.09162500000001,
+          "decodeMs": 47.037457999999994,
+          "realtimeFactor": 29.980028346427524,
+          "wallSeconds": 0.14,
+          "peakRssBytes": 95502336,
+          "text": "Bonjour, je m'appelle Jacques. Bonjour, je m'appelle Jacques."
+        },
+        {
+          "locale": "he_IL",
+          "voice": "Carmit",
+          "expected": "he",
+          "detected": "he",
+          "probability": 0.842657208442688,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 3.207375,
+          "elapsedMs": 194.99875,
+          "loadMs": 119.251541,
+          "decodeMs": 55.130832999999996,
+          "realtimeFactor": 16.448182360143335,
+          "wallSeconds": 0.19,
+          "peakRssBytes": 91521024,
+          "text": "שלום, שמי כרמית, שלום שמי כרמית."
+        },
+        {
+          "locale": "hi_IN",
+          "voice": "Lekha",
+          "expected": "hi",
+          "detected": "hi",
+          "probability": 0.8244091272354126,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 4.3948125,
+          "elapsedMs": 190.994667,
+          "loadMs": 121.24608400000001,
+          "decodeMs": 47.021375,
+          "realtimeFactor": 23.010132005413535,
+          "wallSeconds": 0.19,
+          "peakRssBytes": 99778560,
+          "text": "नमस्ते, मेरा नाम लेखा है. नमस्ते, मेरा नाम लेखा है."
+        },
+        {
+          "locale": "hr_HR",
+          "voice": "Lana",
+          "expected": "hr",
+          "detected": "sr",
+          "probability": 0.46611151099205017,
+          "exact": false,
+          "baseMatch": false,
+          "durationSeconds": 3.4744375,
+          "elapsedMs": 202.964708,
+          "loadMs": 123.07625,
+          "decodeMs": 58.171915999999996,
+          "realtimeFactor": 17.118431742330298,
+          "wallSeconds": 0.2,
+          "peakRssBytes": 94552064,
+          "text": "Бок зовем се Лана. Бок зовем се Лана."
+        },
+        {
+          "locale": "hu_HU",
+          "voice": "Tünde",
+          "expected": "hu",
+          "detected": "hu",
+          "probability": 0.9115293622016907,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 4.176375,
+          "elapsedMs": 166.08195800000001,
+          "loadMs": 85.70875,
+          "decodeMs": 53.430792,
+          "realtimeFactor": 25.14647015421145,
+          "wallSeconds": 0.16,
+          "peakRssBytes": 93044736,
+          "text": "Üdvözlöm, a nevem Tünde! Üdvözlöm, a nevem Tünde!"
+        },
+        {
+          "locale": "id_ID",
+          "voice": "Damayanti",
+          "expected": "id",
+          "detected": "id",
+          "probability": 0.6733977794647217,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 5.01125,
+          "elapsedMs": 194.428875,
+          "loadMs": 117.810375,
+          "decodeMs": 52.735916,
+          "realtimeFactor": 25.77420663468839,
+          "wallSeconds": 0.19,
+          "peakRssBytes": 93487104,
+          "text": "Halo, nama saya Damayanti. Halo, nama saya Damayanti."
+        },
+        {
+          "locale": "it_IT",
+          "voice": "Alice",
+          "expected": "it",
+          "detected": "bg",
+          "probability": 0.33550161123275757,
+          "exact": false,
+          "baseMatch": false,
+          "durationSeconds": 3.3830625,
+          "elapsedMs": 152.850708,
+          "loadMs": 77.384167,
+          "decodeMs": 54.826375,
+          "realtimeFactor": 22.133116321580925,
+          "wallSeconds": 0.15,
+          "peakRssBytes": 92782592,
+          "text": "Ча, ами тя маличе. Чао, Митя Маличе."
+        },
+        {
+          "locale": "ja_JP",
+          "voice": "Kyoko",
+          "expected": "ja",
+          "detected": "ja",
+          "probability": 0.94122314453125,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 7.0658125,
+          "elapsedMs": 275.940041,
+          "loadMs": 129.78495800000002,
+          "decodeMs": 115.00695900000001,
+          "realtimeFactor": 25.60633271776603,
+          "wallSeconds": 0.28,
+          "peakRssBytes": 113606656,
+          "text": "私の名前は京子です。"
+        },
+        {
+          "locale": "ko_KR",
+          "voice": "Yuna",
+          "expected": "ko",
+          "detected": "ko",
+          "probability": 0.9544934630393982,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 5.3498125,
+          "elapsedMs": 283.661167,
+          "loadMs": 158.717666,
+          "decodeMs": 87.399042,
+          "realtimeFactor": 18.859869176241528,
+          "wallSeconds": 0.28,
+          "peakRssBytes": 103841792,
+          "text": "안녕하세요. 제 이름은 윤아입니다. 안녕하세요. 제 이름은 윤아입니다."
+        },
+        {
+          "locale": "ms_MY",
+          "voice": "Amira",
+          "expected": "ms",
+          "detected": "id",
+          "probability": 0.08109556883573532,
+          "exact": false,
+          "baseMatch": false,
+          "durationSeconds": 4.4764375,
+          "elapsedMs": 142.441625,
+          "loadMs": 71.776458,
+          "decodeMs": 47.220208,
+          "realtimeFactor": 31.426470317226446,
+          "wallSeconds": 0.14,
+          "peakRssBytes": 93716480,
+          "text": "Helop, nama saya Amira. Helop, nama saya Amira."
+        },
+        {
+          "locale": "nb_NO",
+          "voice": "Nora",
+          "expected": "no",
+          "detected": "no-Bokmål",
+          "probability": 0.7048489451408386,
+          "exact": false,
+          "baseMatch": true,
+          "durationSeconds": 3.658625,
+          "elapsedMs": 214.148958,
+          "loadMs": 130.935209,
+          "decodeMs": 61.619791,
+          "realtimeFactor": 17.084486584333508,
+          "wallSeconds": 0.21,
+          "peakRssBytes": 103170048,
+          "text": "Hei, jeg heter Mora. Hei, jeg heter Mora."
+        },
+        {
+          "locale": "nl_NL",
+          "voice": "Xander",
+          "expected": "nl",
+          "detected": "no-Bokmål",
+          "probability": 0.225031316280365,
+          "exact": false,
+          "baseMatch": false,
+          "durationSeconds": 3.5420625,
+          "elapsedMs": 140.887167,
+          "loadMs": 81.9445,
+          "decodeMs": 37.546707999999995,
+          "realtimeFactor": 25.14112942593274,
+          "wallSeconds": 0.14,
+          "peakRssBytes": 99598336,
+          "text": ""
+        },
+        {
+          "locale": "pl_PL",
+          "voice": "Zosia",
+          "expected": "pl",
+          "detected": "pl",
+          "probability": 0.7494823932647705,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 4.4433125,
+          "elapsedMs": 202.78337499999998,
+          "loadMs": 116.987583,
+          "decodeMs": 62.755959,
+          "realtimeFactor": 21.911621206620122,
+          "wallSeconds": 0.2,
+          "peakRssBytes": 97419264,
+          "text": "Witaj, nazywam się Zosia. Witaj, nazywam się Zosia."
+        },
+        {
+          "locale": "pt_BR",
+          "voice": "Luciana",
+          "expected": "pt",
+          "detected": "pt",
+          "probability": 0.7886413335800171,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 4.2243125,
+          "elapsedMs": 161.545125,
+          "loadMs": 95.6365,
+          "decodeMs": 43.042792000000006,
+          "realtimeFactor": 26.1494272885053,
+          "wallSeconds": 0.16,
+          "peakRssBytes": 96829440,
+          "text": "Olá, meu nome é Luciana. Olá, meu mão me é Luciana."
+        },
+        {
+          "locale": "ro_RO",
+          "voice": "Ioana",
+          "expected": "ro",
+          "detected": "ro",
+          "probability": 0.6318561434745789,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 4.651875,
+          "elapsedMs": 185.787584,
+          "loadMs": 119.192375,
+          "decodeMs": 43.21325,
+          "realtimeFactor": 25.03867535087813,
+          "wallSeconds": 0.18,
+          "peakRssBytes": 90800128,
+          "text": "Salut! Numele meu este Ioana. Salut! Numele meu este Ioana!"
+        },
+        {
+          "locale": "ru_RU",
+          "voice": "Milena",
+          "expected": "ru",
+          "detected": "be",
+          "probability": 0.686690628528595,
+          "exact": false,
+          "baseMatch": false,
+          "durationSeconds": 4.87625,
+          "elapsedMs": 219.484542,
+          "loadMs": 119.61379199999999,
+          "decodeMs": 76.32145799999999,
+          "realtimeFactor": 22.21682654990801,
+          "wallSeconds": 0.22,
+          "peakRssBytes": 97583104,
+          "text": "Здравствуйте! Меня зовут Милена. Здравствуйте! Меня зовут Милена."
+        },
+        {
+          "locale": "sk_SK",
+          "voice": "Laura",
+          "expected": "sk",
+          "detected": "sk",
+          "probability": 0.6375578045845032,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 4.22675,
+          "elapsedMs": 150.358083,
+          "loadMs": 76.076583,
+          "decodeMs": 51.478916999999996,
+          "realtimeFactor": 28.111225653229432,
+          "wallSeconds": 0.15,
+          "peakRssBytes": 98254848,
+          "text": "Ahoj, volám sa Laura. Ahoj, volám sa Laura."
+        },
+        {
+          "locale": "sl_SI",
+          "voice": "Tina",
+          "expected": "sl",
+          "detected": "sl",
+          "probability": 0.5049600005149841,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 3.492,
+          "elapsedMs": 157.345167,
+          "loadMs": 78.386083,
+          "decodeMs": 57.977792,
+          "realtimeFactor": 22.19324601180791,
+          "wallSeconds": 0.16,
+          "peakRssBytes": 94076928,
+          "text": "Živijo ime Mijetina, živijo ime Mijetina."
+        },
+        {
+          "locale": "sv_SE",
+          "voice": "Alva",
+          "expected": "sv",
+          "detected": "sv",
+          "probability": 0.9709537029266357,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 4.17625,
+          "elapsedMs": 178.810542,
+          "loadMs": 83.358959,
+          "decodeMs": 72.249625,
+          "realtimeFactor": 23.35572586095064,
+          "wallSeconds": 0.18,
+          "peakRssBytes": 106676224,
+          "text": "Hey, jag heter Alva. Hej, jag heter Alva."
+        },
+        {
+          "locale": "th_TH",
+          "voice": "Kanya",
+          "expected": "th",
+          "detected": "th",
+          "probability": 0.7907905578613281,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 5.257875,
+          "elapsedMs": 224.418333,
+          "loadMs": 120.14016600000001,
+          "decodeMs": 79.103375,
+          "realtimeFactor": 23.428901416890927,
+          "wallSeconds": 0.22,
+          "peakRssBytes": 99549184,
+          "text": "สวัสดีฉันชื่อกัญญา สวัสดี ฉันชื่อกัญญา"
+        },
+        {
+          "locale": "tr_TR",
+          "voice": "Yelda",
+          "expected": "tr",
+          "detected": "tr",
+          "probability": 0.8550677299499512,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 4.4668125,
+          "elapsedMs": 198.839791,
+          "loadMs": 123.91904199999999,
+          "decodeMs": 51.197292,
+          "realtimeFactor": 22.46437937565525,
+          "wallSeconds": 0.2,
+          "peakRssBytes": 93618176,
+          "text": "Merhaba, benim adım Yelda. Merhaba, benim adım Yelda."
+        },
+        {
+          "locale": "uk_UA",
+          "voice": "Lesya",
+          "expected": "uk",
+          "detected": "uk",
+          "probability": 0.9730638265609741,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 4.2384375,
+          "elapsedMs": 195.857375,
+          "loadMs": 117.343292,
+          "decodeMs": 55.340791,
+          "realtimeFactor": 21.640428398471084,
+          "wallSeconds": 0.19,
+          "peakRssBytes": 97484800,
+          "text": "Привіт, мене звуть Леся. Привіт, мене звуть Леся."
+        },
+        {
+          "locale": "vi_VN",
+          "voice": "Linh",
+          "expected": "vi",
+          "detected": "vi",
+          "probability": 0.34491559863090515,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 4.8095625,
+          "elapsedMs": 218.906958,
+          "loadMs": 120.84649999999999,
+          "decodeMs": 74.078333,
+          "realtimeFactor": 21.970806884996318,
+          "wallSeconds": 0.22,
+          "peakRssBytes": 95518720,
+          "text": "Xin chào, tên tôi là Liên, xin chào, tên tôi là Liên."
+        },
+        {
+          "locale": "zh_HK",
+          "voice": "Sinji",
+          "expected": "yue",
+          "detected": "yue",
+          "probability": 0.9378238916397095,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 5.7109375,
+          "elapsedMs": 247.19829099999998,
+          "loadMs": 127.746416,
+          "decodeMs": 94.07866700000001,
+          "realtimeFactor": 23.102657695962794,
+          "wallSeconds": 0.25,
+          "peakRssBytes": 102825984,
+          "text": "你好，我叫善兒。句號你好，我叫善兒，句號。"
+        },
+        {
+          "locale": "zh_TW",
+          "voice": "Meijia",
+          "expected": "zh",
+          "detected": "zh-Hans",
+          "probability": 0.9752856492996216,
+          "exact": false,
+          "baseMatch": true,
+          "durationSeconds": 4.8493125,
+          "elapsedMs": 212.811917,
+          "loadMs": 129.85162499999998,
+          "decodeMs": 58.980458,
+          "realtimeFactor": 22.78684656555206,
+          "wallSeconds": 0.21,
+          "peakRssBytes": 115359744,
+          "text": "你好，我叫美嘉。爹，你好，我叫美佳，点。"
+        }
+      ]
+    },
+    "long": {
+      "summary": {
+        "name": "long-sentences",
+        "tested": 17,
+        "skipped": [],
+        "exactCount": 17,
+        "exactAccuracy": 1,
+        "baseCount": 17,
+        "baseAccuracy": 1,
+        "probabilityMedian": 0.9568119645118713,
+        "probabilityMin": 0.5050258040428162,
+        "probabilityMax": 0.9988552331924438,
+        "elapsedMsMedian": 180.013916,
+        "elapsedMsMin": 130.47704099999999,
+        "elapsedMsMax": 279.063625,
+        "durationSecondsMedian": 5.4043125
+      },
+      "rows": [
+        {
+          "locale": "en",
+          "voice": "Samantha",
+          "expected": "en",
+          "detected": "en",
+          "probability": 0.5050258040428162,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 5.8635625,
+          "elapsedMs": 151.097541,
+          "loadMs": 71.749666,
+          "decodeMs": 52.738625,
+          "realtimeFactor": 38.806472039144566,
+          "wallSeconds": 0.15,
+          "peakRssBytes": 97861632,
+          "text": "The quick brown fox jumps over the lazy dog, speech recognition should work offline on this computer."
+        },
+        {
+          "locale": "ru",
+          "voice": "Milena",
+          "expected": "ru",
+          "detected": "ru",
+          "probability": 0.8589978218078613,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 5.1165625,
+          "elapsedMs": 153.178667,
+          "loadMs": 73.25316699999999,
+          "decodeMs": 55.617374999999996,
+          "realtimeFactor": 33.40257883299115,
+          "wallSeconds": 0.15,
+          "peakRssBytes": 96108544,
+          "text": "Сегодня хорошая погода, и мы проверим, насколько точно определяется язык."
+        },
+        {
+          "locale": "uk",
+          "voice": "Lesya",
+          "expected": "uk",
+          "detected": "uk",
+          "probability": 0.9622833728790283,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 5.7331875,
+          "elapsedMs": 159.790458,
+          "loadMs": 73.284125,
+          "decodeMs": 61.066625,
+          "realtimeFactor": 35.8794108969886,
+          "wallSeconds": 0.16,
+          "peakRssBytes": 98009088,
+          "text": "Сьогодні гарна погода, і ми перевіримо, наскільки точно визначається мова."
+        },
+        {
+          "locale": "de",
+          "voice": "Anna",
+          "expected": "de",
+          "detected": "de",
+          "probability": 0.9469138979911804,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 5.0516875,
+          "elapsedMs": 227.988792,
+          "loadMs": 140.60887499999998,
+          "decodeMs": 62.376374999999996,
+          "realtimeFactor": 22.157613344431425,
+          "wallSeconds": 0.23,
+          "peakRssBytes": 93093888,
+          "text": "Heute ist das Wetter schön, und wir prüfen, wie zuverlässig die Sprache erkannt wird."
+        },
+        {
+          "locale": "fr",
+          "voice": "Jacques",
+          "expected": "fr",
+          "detected": "fr",
+          "probability": 0.9568119645118713,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 4.57725,
+          "elapsedMs": 155.428125,
+          "loadMs": 74.810292,
+          "decodeMs": 57.075458000000005,
+          "realtimeFactor": 29.44930333554497,
+          "wallSeconds": 0.15,
+          "peakRssBytes": 92733440,
+          "text": "Aujourd'hui, il fait beau et nous allons vérifier la détection automatique de la langue."
+        },
+        {
+          "locale": "es",
+          "voice": "Mónica",
+          "expected": "es",
+          "detected": "es",
+          "probability": 0.9197590947151184,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 3.7233125,
+          "elapsedMs": 130.47704099999999,
+          "loadMs": 71.365792,
+          "decodeMs": 38.104417,
+          "realtimeFactor": 28.53615066270548,
+          "wallSeconds": 0.13,
+          "peakRssBytes": 97304576,
+          "text": "Hoy hace buen tiempo y vamos a comprobar la detección automática del idioma."
+        },
+        {
+          "locale": "it",
+          "voice": "Alice",
+          "expected": "it",
+          "detected": "it",
+          "probability": 0.9824011921882629,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 4.2935,
+          "elapsedMs": 136.619459,
+          "loadMs": 72.30325,
+          "decodeMs": 41.444666999999995,
+          "realtimeFactor": 31.426709133725964,
+          "wallSeconds": 0.13,
+          "peakRssBytes": 96403456,
+          "text": "Oggi il tempo è bello e verificheremo il riconoscimento automatico della lingua."
+        },
+        {
+          "locale": "pt",
+          "voice": "Luciana",
+          "expected": "pt",
+          "detected": "pt",
+          "probability": 0.975293755531311,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 5.1995625,
+          "elapsedMs": 150.692833,
+          "loadMs": 72.906083,
+          "decodeMs": 51.197542,
+          "realtimeFactor": 34.50437818764745,
+          "wallSeconds": 0.15,
+          "peakRssBytes": 96681984,
+          "text": "Hoje o tempo está bom e vamos verificar a detecção automática do idioma."
+        },
+        {
+          "locale": "pl",
+          "voice": "Zosia",
+          "expected": "pl",
+          "detected": "pl",
+          "probability": 0.9924001693725586,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 5.4879375,
+          "elapsedMs": 246.25629099999998,
+          "loadMs": 140.753208,
+          "decodeMs": 71.724291,
+          "realtimeFactor": 22.285471277564238,
+          "wallSeconds": 0.25,
+          "peakRssBytes": 99909632,
+          "text": "Dzisiaj jest ładna pogoda i sprawdzimy, jak działa automatyczne rozpoznawanie języka."
+        },
+        {
+          "locale": "tr",
+          "voice": "Yelda",
+          "expected": "tr",
+          "detected": "tr",
+          "probability": 0.9988552331924438,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 5.4043125,
+          "elapsedMs": 171.88175,
+          "loadMs": 84.648791,
+          "decodeMs": 59.907875,
+          "realtimeFactor": 31.442037912692882,
+          "wallSeconds": 0.17,
+          "peakRssBytes": 95518720,
+          "text": "Bugün hava güzel ve dil algılamanın ne kadar doğru çalıştığını kontrol edeceğiz."
+        },
+        {
+          "locale": "nl",
+          "voice": "Xander",
+          "expected": "nl",
+          "detected": "nl",
+          "probability": 0.9528613686561584,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 3.64725,
+          "elapsedMs": 218.07275,
+          "loadMs": 126.43650000000001,
+          "decodeMs": 70.719459,
+          "realtimeFactor": 16.724923219430213,
+          "wallSeconds": 0.22,
+          "peakRssBytes": 102318080,
+          "text": "Vandaag is het mooi weer en testen we hoe nauwkeurig de taal wordt herkend."
+        },
+        {
+          "locale": "ja",
+          "voice": "Kyoko",
+          "expected": "ja",
+          "detected": "ja",
+          "probability": 0.9546668529510498,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 7.425125,
+          "elapsedMs": 279.063625,
+          "loadMs": 131.77087500000002,
+          "decodeMs": 117.14029199999999,
+          "realtimeFactor": 26.60728355406406,
+          "wallSeconds": 0.28,
+          "peakRssBytes": 112099328,
+          "text": "今日はいい天気ですね。この音声がどの言語かを自動的に判定できるか確認します。"
+        },
+        {
+          "locale": "zh-Hans",
+          "voice": "Meijia",
+          "expected": "zh-Hans",
+          "detected": "zh-Hans",
+          "probability": 0.9653047323226929,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 5.66275,
+          "elapsedMs": 180.013916,
+          "loadMs": 83.330041,
+          "decodeMs": 69.29258300000001,
+          "realtimeFactor": 31.45729022416245,
+          "wallSeconds": 0.18,
+          "peakRssBytes": 117800960,
+          "text": "今天天气很好，我们来测试一下语言自动识别的准确率。"
+        },
+        {
+          "locale": "ko",
+          "voice": "Yuna",
+          "expected": "ko",
+          "detected": "ko",
+          "probability": 0.9685343503952026,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 5.9654375,
+          "elapsedMs": 238.872084,
+          "loadMs": 120.86645899999999,
+          "decodeMs": 91.856542,
+          "realtimeFactor": 24.97335561404488,
+          "wallSeconds": 0.24,
+          "peakRssBytes": 100909056,
+          "text": "오늘은 날씨가 좋습니다. 자동 언어 감지가 얼마나 정확한지 확인해 보겠습니다."
+        },
+        {
+          "locale": "ar",
+          "voice": "Majed",
+          "expected": "ar",
+          "detected": "ar",
+          "probability": 0.9259065985679626,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 7.3419375,
+          "elapsedMs": 235.57679100000001,
+          "loadMs": 137.048041,
+          "decodeMs": 69.321208,
+          "realtimeFactor": 31.16579298340132,
+          "wallSeconds": 0.23,
+          "peakRssBytes": 123617280,
+          "text": "الطقس جميل اليوم، وسفن التحقق من دقة التعرف التلقائي على اللغة."
+        },
+        {
+          "locale": "he",
+          "voice": "Carmit",
+          "expected": "he",
+          "detected": "he",
+          "probability": 0.8243963718414307,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 4.918875,
+          "elapsedMs": 219.756,
+          "loadMs": 118.892542,
+          "decodeMs": 77.08108299999999,
+          "realtimeFactor": 22.383347894938023,
+          "wallSeconds": 0.22,
+          "peakRssBytes": 97796096,
+          "text": "היום מזג האוויר נעים ונבדוק עד כמה זיהוי השפה האוטומטית מדויק."
+        },
+        {
+          "locale": "hi",
+          "voice": "Lekha",
+          "expected": "hi",
+          "detected": "hi",
+          "probability": 0.9946542978286743,
+          "exact": true,
+          "baseMatch": true,
+          "durationSeconds": 5.4360625,
+          "elapsedMs": 205.457208,
+          "loadMs": 121.46583299999999,
+          "decodeMs": 58.801375,
+          "realtimeFactor": 26.458368401462945,
+          "wallSeconds": 0.2,
+          "peakRssBytes": 103415808,
+          "text": "आज मौसम अच्छा है और हम भाषा की स्वचालित पहचान की सटीकता की जाँच करेंगे."
+        }
+      ]
+    }
+  }
+}
