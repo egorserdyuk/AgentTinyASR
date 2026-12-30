@@ -135,14 +135,22 @@ sentences identified exactly, 24/33 short prompts exact (26/33 base). See
 
 ## Licensing
 
-This plugin is licensed under the **Apache License 2.0** — see
-[`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). TinyASR, including its quantized
-models and float32 checkpoints, is Apache-2.0 by TelegramMessenger. The
-unmodified upstream source is vendored under `native/vendor/tinyasr` with its
-own `LICENSE`. Downloaded models are not committed to this repository; the
-plugin fetches them from the pinned revision. Training-data attribution
-(YODAS v3, CC BY 3.0), Silero VAD (MIT), and Rust dependency licenses are
-listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+This plugin is licensed under the **Apache License 2.0** — the same license
+as TinyASR. The root [`LICENSE`](LICENSE) is byte-identical to TinyASR's
+upstream GitHub `LICENSE`; see also [`NOTICE`](NOTICE),
+[`licenses/`](licenses/README.md), and
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the full license audit.
+
+- TinyASR source (commit `c2e03f2`, unmodified) is vendored under
+  `native/vendor/tinyasr` with its own `LICENSE`.
+- TinyASR models, tinylid, tinypar, and Silero VAD are downloaded from the
+  pinned Apache-2.0 Hugging Face revision (`0b8ad96c…`); the downloader writes
+  `TinyASR-LICENSE.txt` and `ATTRIBUTION.md` next to them.
+- Silero VAD is MIT (`licenses/Silero-VAD-LICENSE`); training-data attribution
+  (YODAS v3, CC BY 3.0; kotib.ai) and all Rust/npm dependency licenses are
+  listed in `THIRD_PARTY_NOTICES.md`.
+- No GPL/LGPL/AGPL code is vendored, linked, or bundled. Models are not
+  committed to Git. `ffmpeg` is optional, external, and not redistributed.
 
 ## Limitations
 

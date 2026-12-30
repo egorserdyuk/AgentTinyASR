@@ -1,16 +1,27 @@
 TinyASR BB Plugin
 Copyright 2026 TinyASR BB Plugin contributors
 
+Licensed under the Apache License, Version 2.0 (see LICENSE) — the same
+license as TinyASR.
+
 This product includes software developed by the TinyASR project
 (https://github.com/dkaraush/tinyasr, https://huggingface.co/TelegramMessenger/TinyASR),
-licensed under the Apache License, Version 2.0.
+licensed under the Apache License, Version 2.0. The vendored source in
+native/vendor/tinyasr is unmodified upstream source from commit
+c2e03f26442ab2e4b9e14c3919a85eede2f86d84 and retains its own LICENSE file.
 
-The vendored TinyASR source code in native/vendor/tinyasr is unmodified upstream
-source from commit c2e03f26442ab2e4b9e14c3919a85eede2f86d84 and retains its own
-LICENSE file. The quantized INT4 speech-recognition models, Silero VAD, tinylid,
-and tinypar files downloaded by this plugin are distributed by TelegramMessenger/TinyASR
-under the Apache License, Version 2.0 (revision 0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239).
+The quantized INT4 speech-recognition models, tinylid, tinypar, and Silero VAD
+files downloaded by this plugin are distributed by TelegramMessenger/TinyASR
+under the Apache License, Version 2.0 (model revision
+0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239). The downloader writes the upstream
+license as TinyASR-LICENSE.txt and attribution as ATTRIBUTION.md next to the
+models.
 
-TinyASR models were trained primarily on YODAS v3 (ESPnet, CC BY 3.0); see
-the dataset card for per-source attribution. Voice activity detection uses
-Silero VAD (MIT). See THIRD_PARTY_NOTICES.md for details.
+Models were trained primarily on YODAS v3 (ESPnet, CC BY 3.0,
+https://huggingface.co/datasets/espnet/yodas3); see the dataset card for
+per-source attribution. The Uzbek model was trained in collaboration with
+https://kotib.ai/. Voice activity detection uses Silero VAD
+(https://github.com/snakers4/silero-vad, MIT License, Copyright (c) 2020-present
+Silero Team); its license text is in licenses/Silero-VAD-LICENSE.
+
+See THIRD_PARTY_NOTICES.md for the full list of third-party components.

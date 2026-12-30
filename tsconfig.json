@@ -24,7 +24,6 @@
     "server.ts",
     "app.tsx",
     "languages.ts",
-    "components",
     "lib",
     "scripts"
   ]
